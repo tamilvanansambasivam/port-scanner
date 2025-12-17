@@ -1,16 +1,14 @@
 import socket
 
-host = "example.com"
-port = 80
+host = input("Enter host: ")
 
-s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.settimeout(1)
+for port in range(1, 1025):
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(0.1)
 
-result = s.connect_ex((host, port))
+    result = s.connect_ex((host, port))
 
-if result == 0:
-    print("Port is OPEN")
-else:
-    print("Port is CLOSED")
+    if result == 0:
+        print(f"[OPEN] Port {port}")
 
-s.close()
+    s.close()
